@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OneForAll Tracker – Fitness App for Calisthenics Athletes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="All-in-one fitness tracker built for calisthenics athletes. Track skills, sets, reps, progressions and become an all-round warrior."
+  />
+  <style>
+    :root {
+      --bg: #050810;
+      --bg-alt: #0c101c;
+      --card: #101625;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 22px 45px rgba(0, 0, 0, 0.45);
+      --shadow-subtle: 0 10px 20px rgba(0, 0, 0, 0.35);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.96),
+        rgba(2, 6, 23, 0.7),
+        transparent
+      );
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 10%, #a7f3d0, #22c55e, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .logo-badge span {
+      font-weight: 800;
+      font-size: 16px;
+      color: #020617;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-title strong {
+      font-size: 17px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-title span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.35);
+    }
+
+    .nav-cta span {
+      font-size: 13px;
+    }
+
+    .nav-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      gap: 6px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      margin-top: 26px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      font-size: 11px;
+      color: var(--muted);
+      width: fit-content;
+    }
+
+    .hero-badge-label {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-heading {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-heading span.highlight {
+      background-image: linear-gradient(120deg, #4ade80, #22c55e, #a7f3d0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 420px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 4px;
+    }
+
+    .hero-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-metric strong {
+      font-size: 18px;
+    }
+
+    .hero-metric span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+      box-shadow: var(--shadow-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost span.icon {
+      font-size: 16px;
+      transform: translateY(1px);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-note span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* HERO MOCKUP */
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-stack {
+      position: relative;
+      width: 260px;
+      height: 480px;
+      transform: translateY(6px);
+    }
+
+    .phone {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      background: radial-gradient(circle at top, #020617, #030712 40%, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .phone-glow {
+      position: absolute;
+      inset: 22% -30%;
+      opacity: 0.4;
+      background: radial-gradient(circle at 50% 0%, rgba(74, 222, 128, 0.4), transparent 60%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .phone-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: 11px;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 10px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .phone-big-number {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mini-card {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mini-label {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .mini-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mini-tag {
+      font-size: 9px;
+      color: var(--accent);
+    }
+
+    .phone-progress {
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 14px;
+      background: linear-gradient(
+        120deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(6, 78, 59, 0.8)
+      );
+      border: 1px solid rgba(16, 185, 129, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 76%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4ade80, #22c55e);
+    }
+
+    .phone-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .phone-tag {
+      font-size: 9px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .phone-floating {
+      position: absolute;
+      right: -40px;
+      bottom: 40px;
+      width: 170px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-subtle);
+      padding: 10px 12px;
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .phone-floating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .phone-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .phone-chip {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 480px;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .feature-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .feature-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .feature-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(74, 222, 128, 0.2), transparent 55%);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .step-number {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* PRICING */
+    .pricing-wrapper {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .pricing-card {
+      background: radial-gradient(circle at top, #0b1120, #020617);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 20px 18px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 0% 0%, rgba(74, 222, 128, 0.24), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .pricing-pill {
+      position: relative;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--muted);
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .pricing-main {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pricing-main span.amount {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .pricing-main span.period {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pricing-desc {
+      position: relative;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      max-width: 380px;
+    }
+
+    .pricing-list {
+      position: relative;
+      font-size: 12px;
+      display: grid;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .pricing-list li {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pricing-list span.check {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .pricing-subnote {
+      position: relative;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .pricing-cta-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pricing-cta-secondary {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pricing-side {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pricing-side strong {
+      color: var(--text);
+    }
+
+    .pill-pro {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 10px;
+      margin-bottom: 6px;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .pill-pro span {
+      font-size: 8px;
+      color: var(--accent);
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .testimonial-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(74, 222, 128, 0.15), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .testimonial-body {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-name {
+      position: relative;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .testimonial-meta {
+      position: relative;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stars {
+      position: absolute;
+      right: 0;
+      top: 0;
+      font-size: 12px;
+      color: #facc15;
+    }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .faq-question span.label {
+      max-width: 90%;
+    }
+
+    .faq-toggle {
+      font-size: 18px;
+      color: var(--muted);
+      transform: translateY(-1px);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-answer {
+      padding: 0 12px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .phone-stack {
+        width: 230px;
+        height: 440px;
+      }
+
+      .phone-floating {
+        display: none;
+      }
+
+      .pricing-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonials-grid,
+      .steps,
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .page {
+        padding-inline: 14px;
+      }
+
+      .hero {
+        margin-top: 18px;
+      }
+
+      .features-grid,
+      .testimonials-grid,
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .phone-stack {
+        width: 210px;
+        height: 420px;
+      }
+
+      section {
+        margin-top: 46px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+        <div class="logo-badge"><span>OA</span></div>
+        <div class="nav-title">
+          <strong>OneForAll Tracker</strong>
+          <span>Built for calisthenics athletes</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Athletes</a>
+        <button class="nav-cta" onclick="scrollToSection('pricing')">
+          <span class="nav-badge-dot"></span>
+          <span>Join early access</span>
+        </button>
+      </nav>
+      <button class="nav-toggle" onclick="scrollToSection('pricing')">
+        <span>Get access</span>
+        <span>→</span>
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="hero-badge-label">Beta spots open</span>
+            <span>For serious calisthenics only</span>
+          </div>
+          <h1 class="hero-heading">
+            The all-in-one tracker for
+            <span class="highlight">calisthenics athletes</span>
+          </h1>
+          <p class="hero-sub">
+            Stop juggling random notes, screenshots and apps. OneForAll Tracker neatly
+            organizes your skills, progressions, sessions and recovery in one place —
+            so you can focus on becoming an all-round warrior.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>+40%</strong>
+              <span>Faster skill progressions reported</span>
+            </div>
+            <div class="hero-metric">
+              <strong>12&nbsp;weeks</strong>
+              <span>From tuck planche to advanced tuck</span>
+            </div>
+            <div class="hero-metric">
+              <strong>1 app</strong>
+              <span>For strength, mobility & endurance</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="scrollToSection('pricing')">
+              Get early access
+              <small>No card required</small>
+            </button>
+            <button class="btn-ghost" onclick="scrollToSection('how-it-works')">
+              <span class="icon">▶</span>
+              Watch how it works
+            </button>
+          </div>
+          <p class="hero-note">
+            <span>Limited:</span> We’re onboarding a small group of athletes & coaches first.
+          </p>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="phone-stack">
+            <div class="phone">
+              <div class="phone-glow"></div>
+              <div class="phone-content">
+                <div class="phone-header">
+                  <span class="pill">
+                    <span class="pill-dot"></span> Today • Push
+                  </span>
+                  <span class="mini-label">Week 7 • Phase 2</span>
+                </div>
+
+                <div class="phone-big-number">124 pts</div>
+                <span class="mini-label">Skill volume score</span>
+
+                <div class="phone-grid">
+                  <div class="mini-card">
+                    <span class="mini-label">Muscle-up volume</span>
+                    <span class="mini-value">34 reps</span>
+                    <span class="mini-tag">+6 vs last week</span>
+                  </div>
+                  <div class="mini-card">
+                    <span class="mini-label">Handstand time</span>
+                    <span class="mini-value">3:40</span>
+                    <span class="mini-tag">+22 sec</span>
+                  </div>
+                  <div class="mini-card">
+                    <span class="mini-label">Pull-up peak</span>
+                    <span class="mini-value">+35 kg</span>
+                    <span class="mini-tag">3×3 weighted</span>
+                  </div>
+                  <div class="mini-card">
+                    <span class="mini-label">Mobility</span>
+                    <span class="mini-value">92%</span>
+                    <span class="mini-tag">no red flags</span>
+                  </div>
+                </div>
+
+                <div class="phone-progress">
+                  <div class="phone-header">
+                    <span class="mini-label">Front lever progression</span>
+                    <span class="mini-label">76% to next level</span>
+                  </div>
+                  <div class="progress-bar">
+                    <span></span>
+                  </div>
+                  <div class="phone-tags">
+                    <span class="phone-tag">Current: advanced tuck</span>
+                    <span class="phone-tag">Goal: full lever • 12s</span>
+                  </div>
+                </div>
+
+                <div class="phone-tags">
+                  <span class="phone-tag">Bars • Rings • Floor</span>
+                  <span class="phone-tag">RPE logging</span>
+                  <span class="phone-tag">Auto deload weeks</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-floating">
+              <div class="phone-floating-row">
+                <span class="mini-label">Tonight • Session preview</span>
+                <span class="mini-label">45-60 min</span>
+              </div>
+              <div class="phone-chip-group">
+                <div class="phone-chip">6×2 Muscle-up • RPE 8</div>
+                <div class="phone-chip">4×6 Dip +20kg</div>
+                <div class="phone-chip">4×8 Archer push-ups</div>
+                <div class="phone-chip">Handstand endurance</div>
+                <div class="phone-chip">Scap & shoulder prehab</div>
+              </div>
+              <div class="phone-floating-row" style="margin-top: 6px;">
+                <span class="mini-label">Recovery score</span>
+                <span class="mini-value">88%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Everything your calisthenics brain tries to track in Notes</h2>
+        <p class="section-sub">
+          OneForAll Tracker is designed around real street & gym athletes:
+          muscle-ups, planche, front lever, handstands, weighted basics, endurance,
+          mobility and recovery — all under one roof.
+        </p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3 class="feature-title">Skill-based progressions</h3>
+            <p class="feature-text">
+              Track every level of your skills — from tuck to full front lever, frog to
+              full handstand. The app shows when you’re actually ready to level up.
+            </p>
+            <p class="feature-tag">See clear readiness scores for each skill.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧱</div>
+            <h3 class="feature-title">Session builder for bars & rings</h3>
+            <p class="feature-text">
+              Build push / pull / legs / full body sessions in minutes with saved
+              templates, supersets and warm-ups you actually use.
+            </p>
+            <p class="feature-tag">Save your own routines & reuse instantly.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💪</div>
+            <h3 class="feature-title">Weighted basics tracking</h3>
+            <p class="feature-text">
+              Auto-track PRs on weighted pull-ups, dips, squats and core work. See exact
+              progression over weeks instead of guessing.
+            </p>
+            <p class="feature-tag">Visualize strength curves per exercise.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧘</div>
+            <h3 class="feature-title">Mobility & prehab built-in</h3>
+            <p class="feature-text">
+              Add mobility flows, scap & shoulder prehab directly into sessions. No more
+              “I’ll stretch later” lies.
+            </p>
+            <p class="feature-tag">Green / yellow flags for tight areas.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3 class="feature-title">Endurance & conditioning</h3>
+            <p class="feature-text">
+              Track EMOMs, AMRAPs, runs and conditioning blocks alongside your skill
+              work to become an actual athlete, not just strong on the bar.
+            </p>
+            <p class="feature-tag">Session score blends skill + engine.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🌙</div>
+            <h3 class="feature-title">Recovery, RPE & deloads</h3>
+            <p class="feature-text">
+              Log sleep, soreness and RPE. The app nudges you to deload before your
+              elbows or shoulders start screaming.
+            </p>
+            <p class="feature-tag">Stop overtraining, keep momentum.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">From chaotic sessions to a clear progression plan</h2>
+        <p class="section-sub">
+          OneForAll Tracker doesn’t replace your discipline — it simply gives you a
+          focused plan, clear feedback, and zero excuses.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3 class="step-title">Set your current level & goals</h3>
+            <p class="step-text">
+              Choose your current level for each skill (pull-ups, dips, muscle-ups,
+              handstand, lever, planche, legs, engine). Add clear goals and timelines.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3 class="step-title">Follow smart sessions</h3>
+            <p class="step-text">
+              The app builds sessions around your equipment, schedule and goals. You
+              track reps, sets, holds & RPE with a few taps.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3 class="step-title">Review & level up</h3>
+            <p class="step-text">
+              Weekly reviews show which skills are ready to progress, which need volume
+              or deload, and whether you’re getting closer to “all-round warrior” status.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Start building your best body for less than one takeaway</h2>
+        <p class="section-sub">
+          We’re launching with a simple early-access plan. No complicated tiers,
+          no upsells. You get everything.
+        </p>
+
+        <div class="pricing-wrapper">
+          <div class="pricing-card">
+            <div class="pricing-pill">Founding athlete offer</div>
+            <div class="pricing-main">
+              <span class="amount">$9</span>
+              <span class="period">/ month</span>
+            </div>
+            <p class="pricing-desc">
+              Lock in early access pricing forever. As we add more features, your price
+              never goes up.
+            </p>
+            <ul class="pricing-list">
+              <li>
+                <span class="check">✔</span>
+                <span>Unlimited skills, sessions, templates and custom exercises.</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span>Weekly progress dashboards for strength, skills and conditioning.</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span>Recovery tracking, deload suggestions and RPE analytics.</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span>Priority feature requests — we build with the early crew.</span>
+              </li>
+            </ul>
+
+            <div class="pricing-cta-row">
+              <button class="btn-primary" onclick="openWaitlist()">
+                Claim my founding spot
+              </button>
+              <div class="pricing-cta-secondary">
+                <span>Limited spots • cancel anytime</span>
+              </div>
+            </div>
+
+            <p class="pricing-subnote">
+              Not ready yet? Join the waitlist and we’ll email you when we open the next wave.
+            </p>
+          </div>
+
+          <div class="pricing-side">
+            <div class="pill-pro">
+              <span>NEW</span> Coach mode
+            </div>
+            <p>
+              <strong>Coaching athletes?</strong> We’re also building a coach dashboard
+              so you can:
+            </p>
+            <ul class="pricing-list" style="margin-top: 10px;">
+              <li>
+                <span class="check">✔</span>
+                <span>Share programs with multiple athletes.</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span>Track each athlete’s skills, sessions and compliance.</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span>Export weekly reports for check-ins.</span>
+              </li>
+            </ul>
+            <p style="margin-top: 8px;">
+              If you’re a coach, tick the “coach” box in the form and we’ll invite you
+              to the private beta.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials">
+        <div class="section-label">Athletes</div>
+        <h2 class="section-title">Built with real calisthenics athletes</h2>
+        <p class="section-sub">
+          OneForAll Tracker is shaped together with people who actually train on bars,
+          rings and the floor — not just sit behind a laptop.
+        </p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-body">
+              “Before this I had 3 different apps and a messy Notes file. Now I just
+              open OneForAll, hit today’s session, and everything I care about is there.”
+            </p>
+            <div class="testimonial-name">Omar</div>
+            <div class="testimonial-meta">6+ years calisthenics • Istanbul</div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-body">
+              “The readiness scores for skills are crazy helpful. I stopped forcing
+              progressions too early and my elbows finally stopped screaming.”
+            </p>
+            <div class="testimonial-name">Aisha</div>
+            <div class="testimonial-meta">Handstand & rings athlete</div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-body">
+              “The combo of weighted basics + engine tracking in one place is exactly
+              what I needed. It feels like the app was made for how I actually train.”
+            </p>
+            <div class="testimonial-name">Leo</div>
+            <div class="testimonial-meta">Street workout competitor</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Questions you might have</h2>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button">
+              <span class="label">Is OneForAll Tracker only for advanced athletes?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              No. You’ll choose your current level (from “can’t do a single pull-up yet”
+              all the way to advanced skills). The app scales volume and progressions to
+              where you are right now.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span class="label">What equipment do I need?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              You can use the app with just a pull-up bar and the floor. If you also
+              have rings, parallettes, dip bars or weights, you can add those and the
+              session builder will adapt.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span class="label">Which platforms will it be on?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              We’re starting with a mobile-first web app that works on iOS and Android
+              via your browser or home-screen shortcut. Native apps are on the roadmap.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span class="label">Can I cancel anytime?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. You can cancel in a few clicks. No contracts, no hidden fees — just a
+              simple monthly subscription.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>© <span id="year"></span> OneForAll Tracker. All rights reserved.</span>
+      <div class="footer-links">
+        <a onclick="scrollToSection('pricing')">Get early access</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 70,
+        behavior: "smooth",
+      });
+    }
+
+    // Fake waitlist handler (replace with your own logic / form)
+    function openWaitlist() {
+      const email = prompt(
+        "Enter your email to join the early access list (demo placeholder):"
+      );
+      if (email) {
+        alert("Thanks! We'll let you know as soon as we open spots for: " + email);
+      }
+    }
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        if (!item) return;
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
